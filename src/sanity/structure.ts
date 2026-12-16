@@ -1,7 +1,23 @@
-import type {StructureResolver} from 'sanity/structure'
+import type { StructureResolver } from 'sanity/structure'
 
-// https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Content')
-    .items(S.documentTypeListItems())
+    .title('Kelola Website Portofolio')
+    .items([
+      // Singleton: Home Page
+      S.listItem()
+        .title('Home Page (Banner & Utama)')
+        .id('homePage')
+        .child(S.document().schemaType('homePage').documentId('homePage')),
+
+      // Singleton: About Me
+      S.listItem()
+        .title('About & Biodata')
+        .id('aboutPage')
+        .child(S.document().schemaType('aboutPage').documentId('aboutPage')),
+
+      S.divider(),
+
+      // Collection: Portfolio Works
+      S.documentTypeListItem('work').title('Portfolio Works (Konten & Brand)'),
+    ])
