@@ -1,16 +1,17 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { sanityFetch } from '@/sanity/lib/live'
-import { HOME_QUERY } from '@/sanity/lib/queries'
-import { urlFor } from '@/sanity/lib/image'
-
+import Image from "next/image";
+import Link from "next/link";
+import { urlFor } from "@/sanity/lib/image";
+import { getHomeData } from "@/sanity/lib/cached-queries";
 
 export default async function HomePage() {
-  "use cache"
-  const { data }  = await sanityFetch({ query: HOME_QUERY })
+  const data = await getHomeData();
 
   if (!data) {
-    return <div className="p-12 text-center">Silakan isi konten Home Page di /studio terlebih dahulu.</div>
+    return (
+      <div className="p-12 text-center">
+        Silakan isi konten Home Page di /studio terlebih dahulu.
+      </div>
+    );
   }
 
   return (
@@ -18,8 +19,12 @@ export default async function HomePage() {
       {/* Hero & Banner */}
       <section className="space-y-6">
         <div className="max-w-2xl space-y-3">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{data.heroTitle}</h1>
-          {data.heroSubtitle && <p className="text-lg text-stone-600">{data.heroSubtitle}</p>}
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+            {data.heroTitle}
+          </h1>
+          {data.heroSubtitle && (
+            <p className="text-lg text-stone-600">{data.heroSubtitle}</p>
+          )}
         </div>
 
         {data.bannerImage && (
@@ -40,7 +45,10 @@ export default async function HomePage() {
         <section className="space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-semibold">Featured Collaborations</h2>
-            <Link href="/works" className="text-sm text-rose-600 hover:underline">
+            <Link
+              href="/works"
+              className="text-sm text-rose-600 hover:underline"
+            >
               Lihat Semua Works →
             </Link>
           </div>
@@ -48,7 +56,7 @@ export default async function HomePage() {
             {data.featuredWorks.map((work) => (
               <a
                 key={work._id}
-                href={work.contentUrl || '/works'}
+                href={work.contentUrl || "/works"}
                 target="_blank"
                 rel="noreferrer"
                 className="group block space-y-3"
@@ -57,14 +65,16 @@ export default async function HomePage() {
                   {work.coverImage && (
                     <Image
                       src={urlFor(work.coverImage).width(600).height(750).url()}
-                      alt={work.title || "image-title" }
+                      alt={work.title || "image-title"}
                       fill
                       className="object-cover transition duration-300 group-hover:scale-105"
                     />
                   )}
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-rose-500">{work.brandName}</p>
+                  <p className="text-xs uppercase tracking-wider text-rose-500">
+                    {work.brandName}
+                  </p>
                   <h3 className="font-medium">{work.title}</h3>
                 </div>
               </a>
@@ -73,5 +83,5 @@ export default async function HomePage() {
         </section>
       )}
     </div>
-  )
+  );
 }
